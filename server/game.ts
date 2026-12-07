@@ -108,6 +108,8 @@ export function join(room: Room, token: string, nick: string) {
   else if (room.phase === "lobby" && room.players.length < 30)
     room.players.push({ id: newId(), token, nick, retry: false, wins: 0 });
   else no();
+  // A room everyone left gets a new host when someone comes back.
+  if (!room.players.some((p) => p.id === room.host)) room.host = room.players[0].id;
 }
 
 export function act(room: Room, token: string, op: string, a: Record<string, unknown>, now: number) {
@@ -136,6 +138,12 @@ export function act(room: Room, token: string, op: string, a: Record<string, unk
       me.retry = false;
       return;
     }
+
+    case "leave":
+      if (room.phase !== "lobby") return;
+      room.players = room.players.filter((p) => p !== me);
+      if (host) room.host = room.players[0]?.id ?? "";
+      return;
 
     case "setHard":
       if (host && room.phase === "lobby") room.hard = !!a.hard;

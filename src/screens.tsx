@@ -10,6 +10,7 @@ export type Actions = {
   caught: (by: string) => unknown;
   undo: () => unknown;
   again: () => unknown;
+  leave: () => unknown;
 };
 
 const REVEAL_MS = 30_000;
@@ -130,7 +131,14 @@ function Lobby({ s, a }: { s: S; a: Actions }) {
   const ready = s.players.length > 1 && s.inCount === s.players.length;
   return (
     <Frame>
-      <button className="code-big" onClick={share}>{s.code}</button>
+      <div className="top">
+        <button className="back" onClick={a.leave} aria-label="Back">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <button className="code-big" onClick={share}>{s.code}</button>
+      </div>
 
       {s.me.submitted ? (
         <h1 className="g">In</h1>

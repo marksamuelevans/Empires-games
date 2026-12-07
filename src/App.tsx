@@ -84,6 +84,12 @@ export default function App() {
     caught: (by) => send("caught", { by }),
     undo: () => send("undo"),
     again: () => send("again"),
+    leave: async () => {
+      await send("leave");
+      history.replaceState(null, "", location.pathname);
+      setCode("");
+      setS(null);
+    },
   };
   return <Screens s={s} a={a} />;
 }
