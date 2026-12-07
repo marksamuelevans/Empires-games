@@ -115,7 +115,7 @@ function Lobby({ s, a }: { s: S; a: Actions }) {
         <form className="fields" onSubmit={(e) => (e.preventDefault(), send())}>
           <input
             key={String(s.me.retry)} className={s.me.retry ? "bad" : ""} value={name}
-            onChange={(e) => setName(e.target.value)} placeholder={s.me.retry ? "again" : "secret"}
+            onChange={(e) => setName(e.target.value)} placeholder={s.me.retry ? "again" : "secret name"}
             maxLength={32} autoComplete="off" autoCorrect="off" autoCapitalize="words" enterKeyHint="send"
           />
           <button hidden />
