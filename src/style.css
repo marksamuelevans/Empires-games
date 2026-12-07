@@ -137,3 +137,16 @@ input.bad::placeholder { color: var(--r); }
   display: flex; flex-direction: column; gap: 2px;
 }
 .whos i { font-style: normal; color: #6b6f80; margin-left: 6px; }
+
+/* home */
+.choices { margin-top: auto; width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.big {
+  width: 100%; height: 70px;
+  border: 4px solid var(--g); border-radius: 35px;
+  color: var(--g);
+  font-size: clamp(20px, 6vw, 26px); letter-spacing: -0.01em;
+  transition: transform 0.12s, opacity 0.2s;
+}
+.big.on { background: var(--g); color: var(--bg); }
+.big:active { transform: scale(0.97); }
+.big:disabled { opacity: 0.22; }

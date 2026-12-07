@@ -59,30 +59,53 @@ export function Go({ onClick, disabled }: { onClick?: () => void; disabled?: boo
 
 export function Home({ code, onJoin }: { code: string; onJoin: (nick: string, code: string) => Promise<void> }) {
   const [nick, setNick] = useState(() => localStorage.getItem("empires.nick") ?? "");
+  const [joining, setJoining] = useState(!!code);
   const [c, setC] = useState(code);
   const [bad, setBad] = useState(false);
-  const go = async () => {
+  const [busy, setBusy] = useState(false);
+  const named = !!nick.trim();
+  const go = async (roomCode: string) => {
+    if (busy || !named) return;
+    setBusy(true);
     try {
-      await onJoin(nick, c);
+      await onJoin(nick, roomCode);
     } catch {
       setBad(true);
       setTimeout(() => setBad(false), 500);
     }
+    setBusy(false);
   };
+  const name = (
+    <input value={nick} onChange={(e) => setNick(e.target.value)} placeholder="your name" maxLength={14} autoComplete="off" autoCapitalize="words" enterKeyHint="done" />
+  );
+
+  if (!joining)
+    return (
+      <Frame>
+        <h1>Empires</h1>
+        <form className="fields" onSubmit={(e) => e.preventDefault()}>{name}</form>
+        <div className="choices">
+          <button className="big on" disabled={!named || busy} onClick={() => go("")}>Host a game</button>
+          <button className="big" disabled={!named || busy} onClick={() => setJoining(true)}>Join a game</button>
+        </div>
+      </Frame>
+    );
+
   return (
     <Frame>
-      <h1>Empires</h1>
-      <form className="fields" onSubmit={(e) => (e.preventDefault(), go())}>
-        <input value={nick} onChange={(e) => setNick(e.target.value)} placeholder="you" maxLength={14} autoComplete="off" autoCapitalize="words" enterKeyHint="go" />
+      <h1>Join</h1>
+      <form className="fields" onSubmit={(e) => (e.preventDefault(), c.length === 4 && go(c))}>
+        {name}
         <input
-          className={bad ? "code bad" : "code"} value={c}
-          onChange={(e) => setC(e.target.value.toUpperCase().replace(/[^A-Z]/g, ""))}
-          placeholder="code" maxLength={4} autoComplete="off" autoCapitalize="characters" enterKeyHint="go"
+          className={bad ? "code bad" : "code"} value={c} autoFocus={named}
+          onChange={(e) => setC(e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4))}
+          placeholder="game code" maxLength={4} autoComplete="off" autoCapitalize="characters" enterKeyHint="go"
         />
         <button hidden />
       </form>
       <div className="bar">
-        <Go onClick={go} disabled={!nick.trim()} />
+        <Go onClick={() => go(c)} disabled={!named || c.length !== 4 || busy} />
+        <button className="pill dim" onClick={() => setJoining(false)}>Back</button>
       </div>
     </Frame>
   );

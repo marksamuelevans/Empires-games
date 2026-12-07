@@ -14,6 +14,7 @@ const a = new Proxy({}, { get: () => () => {} }) as Actions;
 
 export function Mock({ name }: { name: string }) {
   if (name === "home") return <Home code="" onJoin={async () => {}} />;
+  if (name === "join") return <Home code="KQRT" onJoin={async () => {}} />;
   const s: S =
     name === "host" ? { ...base, inCount: 6, me: { ...base.me, host: true, submitted: true } }
     : name === "reveal" ? { ...base, phase: "reveal", names, endsAt: Date.now() + 19_000 }
