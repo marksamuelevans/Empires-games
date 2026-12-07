@@ -1,0 +1,6 @@
+CREATE TABLE rooms (
+  code TEXT PRIMARY KEY,
+  data JSONB NOT NULL,
+  version INTEGER NOT NULL DEFAULT 0,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
